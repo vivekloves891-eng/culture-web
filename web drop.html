@@ -1,0 +1,186 @@
+// KV Luxury Brand Website
+// Fully deployable Next.js + TailwindCSS project structure
+
+/*
+Folder Structure:
+kv-luxury-website/
+├─ public/images/       # Hero, product, VIP images
+├─ components/
+│  ├─ Navbar.jsx
+│  ├─ Hero.jsx
+│  ├─ Collections.jsx
+│  ├─ VIPPortal.jsx
+│  ├─ Story.jsx
+├─ pages/
+│  ├─ _app.jsx
+│  ├─ index.jsx
+├─ styles/globals.css
+├─ tailwind.config.js
+├─ package.json
+*/
+
+/* Navbar.jsx */
+export default function Navbar() {
+  return (
+    <nav className="flex justify-between p-6 items-center bg-midnight">
+      <div className="text-2xl font-bold text-gold">KV</div>
+      <ul className="flex gap-6 text-ivory">
+        <li>Collections</li>
+        <li>VIP</li>
+        <li>Story</li>
+        <li>Contact</li>
+      </ul>
+    </nav>
+  );
+}
+
+/* Hero.jsx */
+import { Parallax } from "react-parallax";
+import { motion } from "framer-motion";
+
+export default function Hero() {
+  return (
+    <Parallax
+      bgImage="/images/hero.jpg"
+      strength={400}
+      className="h-screen flex flex-col justify-center items-center"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 2 }}
+        className="text-center"
+      >
+        <h1 className="text-6xl font-serif text-gold mb-4">
+          Where Elegance Meets Legacy
+        </h1>
+        <div className="flex gap-4 justify-center">
+          <button className="bg-gold text-black px-8 py-3 rounded hover:scale-105 transition">
+            Explore Collections
+          </button>
+          <button className="bg-transparent border border-gold px-8 py-3 rounded hover:scale-105 transition">
+            Request Invitation
+          </button>
+        </div>
+      </motion.div>
+    </Parallax>
+  );
+}
+
+/* Collections.jsx */
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+
+const products = [
+  { name: "KV Signature", img: "/images/bag.jpg" },
+  { name: "KV Bespoke", img: "/images/suit.jpg" },
+  { name: "KV Home", img: "/images/home.jpg" },
+  { name: "KV Limited Editions", img: "/images/gun.jpg" },
+];
+
+export default function Collections() {
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+
+  return (
+    <section ref={ref} className="py-20">
+      <motion.h2
+        initial={{ opacity: 0, y: 50 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 1 }}
+        className="text-3xl text-center mb-10 text-ivory"
+      >
+        Our Collections
+      </motion.h2>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        {products.map((p, i) => (
+          <motion.div
+            key={i}
+            whileHover={{ scale: 1.08, rotate: 1 }}
+            transition={{ type: "spring", stiffness: 300 }}
+            className="relative cursor-pointer"
+          >
+            <img src={p.img} alt={p.name} className="w-full rounded-lg" />
+            <h3 className="absolute bottom-4 left-4 text-gold text-xl font-serif">
+              {p.name}
+            </h3>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* VIPPortal.jsx */
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+const vipFeatures = [
+  "Early Access: New Collection",
+  "VIP Concierge Service",
+  "KV Elite Membership",
+];
+
+export default function VIPPortal() {
+  const [active, setActive] = useState(null);
+
+  return (
+    <motion.section
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      className="py-20 bg-charcoal p-10 rounded-lg"
+    >
+      <h2 className="text-3xl mb-6 text-center text-gold">KV VIP Lounge</h2>
+      <p className="text-center mb-8 text-ivory">
+        Exclusive Access for Our Valued Clients
+      </p>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {vipFeatures.map((feature, idx) => (
+          <motion.div
+            key={idx}
+            onHoverStart={() => setActive(idx)}
+            onHoverEnd={() => setActive(null)}
+            animate={{ scale: active === idx ? 1.05 : 1 }}
+            transition={{ type: "spring", stiffness: 300 }}
+            className="bg-gray-900 p-6 rounded cursor-pointer text-center shadow-lg text-ivory"
+          >
+            {feature}
+          </motion.div>
+        ))}
+      </div>
+    </motion.section>
+  );
+}
+
+/* Story.jsx */
+export default function Story() {
+  return (
+    <section className="py-20">
+      <h2 className="text-3xl mb-6 text-center text-gold">Our Story</h2>
+      <p className="text-center max-w-3xl mx-auto text-ivory">
+        Discover the heritage and passion behind every KV creation. Each piece
+        is crafted with timeless elegance, combining western tradition with
+        modern luxury.
+      </p>
+    </section>
+  );
+}
+
+/* index.jsx */
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import Collections from "../components/Collections";
+import VIPPortal from "../components/VIPPortal";
+import Story from "../components/Story";
+
+export default function Home() {
+  return (
+    <div className="bg-midnight">
+      <Navbar />
+      <Hero />
+      <Collections />
+      <VIPPortal />
+      <Story />
+    </div>
+  );
+}
